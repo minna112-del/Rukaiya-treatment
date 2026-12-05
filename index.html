@@ -159,12 +159,6 @@ h1{font-size:clamp(18px,5vw,28px);margin-bottom:8px;animation:fadeDown .9s ease 
 .yt-frame-wrap{height:0;overflow:hidden;transition:.4s ease;}
 .yt-frame-wrap.open{height:105px}
 .yt-frame-wrap iframe{width:100%;height:105px;border:none;display:block}
-.audio-player.youtube-track .ap-progress,
-.audio-player.youtube-track .ap-controls,
-.audio-player.youtube-track .ap-vol-wrap,
-.audio-player.youtube-track .yt-toggle{display:none}
-.audio-player.youtube-track .yt-frame-wrap.open{height:190px}
-.audio-player.youtube-track .yt-frame-wrap iframe{height:190px}
 
 /* ── TABS ── */
 .tabs{display:flex;gap:4px;flex-wrap:wrap;background:var(--deep);border:1px solid var(--border);border-radius:14px;padding:5px;margin-bottom:24px;position:sticky;top:12px;z-index:50;}
@@ -616,7 +610,7 @@ h1{font-size:clamp(18px,5vw,28px);margin-bottom:8px;animation:fadeDown .9s ease 
     <div class="sec-header"><span class="sec-icon">🎙️</span><span class="sec-title">তিলাওয়াত প্লেয়ার</span></div>
     <div class="sub-mode-selector">
       <button class="sub-mode-btn active" onclick="switchTilawatMode('ruqyah',this)">🛡️ রুকইয়াহ</button>
-      <button class="sub-mode-btn" onclick="switchTilawatMode('baqarah',this)">🎙️ সেরা ওয়াজ</button>
+      <button class="sub-mode-btn" onclick="switchTilawatMode('baqarah',this)">📖 সেরা ওয়াজ</button>
       <button class="sub-mode-btn" onclick="switchTilawatMode('duaplayer',this)">🤲 মোনাজাত</button>
     </div>
     <div class="audio-player">
@@ -687,15 +681,15 @@ h1{font-size:clamp(18px,5vw,28px);margin-bottom:8px;animation:fadeDown .9s ease 
       <div class="card" style="margin-bottom:16px">
         <div class="card-label">সেরা ওয়াজ</div>
         <div class="card-title">সেরা ওয়াজ</div>
-        <div class="card-ref">ইউটিউব থেকে বাছাই করা ৮টি ওয়াজ</div>
+        <div class="card-ref">৮টি নির্বাচিত ইসলামিক ওয়াজ</div>
       </div>
       <div class="surah-list" id="surahListBaqarah"></div>
     </div>
     <div class="sub-content" id="sc-duaplayer">
       <div class="card" style="margin-bottom:16px">
-        <div class="card-label">অডিও মোনাজাত</div>
-        <div class="card-title">শুনে শুনে মোনাজাত করুন</div>
-        <div class="card-ref">ইউটিউব থেকে বাছাই করা মোনাজাত শুনুন</div>
+        <div class="card-label">সেরা মুনাজাত</div>
+        <div class="card-title">শুনে শুনে মুনাজাত করুন</div>
+        <div class="card-ref">৩টি নির্বাচিত হৃদয়ছোঁয়া মুনাজাত</div>
       </div>
       <div class="surah-list" id="surahListDua"></div>
     </div>
@@ -1337,17 +1331,19 @@ const RUQYAH_LIST=[
   {arabic:"لَا يُكَلِّفُ اللَّهُ نَفْسًا",bn:"বাকারাহ — ২৮৬",info:"শেষ ২ আয়াতের ২য়",qari:"মিশারি রাশিদ আলাফাসি",cover:"📖",audio:"https://cdn.islamic.network/quran/audio/128/ar.alafasy/293.mp3",ytId:""}
 ];
 const BAQARAH_LIST=[
-  {arabic:"সেরা ওয়াজ",bn:"এক নেকি দিয়ে জান্নাতে যাওয়া",info:"মুফতী নজরুল ইসলাম কাসেমী",qari:"মুফতী নজরুল ইসলাম কাসেমী",cover:"🎙️",audio:"",ytId:"0fCNMTfDVhw",kind:"waz"},
-  {arabic:"সেরা ওয়াজ",bn:"দুনিয়া ধোঁকা",info:"আনিসুর রহমান আশরাফী",qari:"আনিসুর রহমান আশরাফী",cover:"🎙️",audio:"",ytId:"Bc18z4KWJ7o",kind:"waz"},
-  {arabic:"সেরা ওয়াজ",bn:"নিজের দুঃখের কথা কাউকে বলবেন না",info:"শায়খ জয়নুল আবেদীন",qari:"শায়খ জয়নুল আবেদীন",cover:"🎙️",audio:"",ytId:"4z10HJnKIm0",kind:"waz"},
-  {arabic:"সেরা ওয়াজ",bn:"যুবকদের জন্য জীবন বদলানো বয়ান",info:"নওজোয়ানদের উদ্দেশ্যে বয়ান",qari:"ইসলামিক বক্তা",cover:"🎙️",audio:"",ytId:"62ZwFsvVAiM",kind:"waz"},
-  {arabic:"সেরা ওয়াজ",bn:"কী কারণে আমাকে ভুলে গেলে",info:"আনিসুর রহমান আশরাফী",qari:"আনিসুর রহমান আশরাফী",cover:"🎙️",audio:"",ytId:"DsobORSG4Ac",kind:"waz"},
-  {arabic:"সেরা ওয়াজ",bn:"বর্তমান সময়ের ভাইরাল ওয়াজ",info:"মেহেদী হাসান আজাদী",qari:"মেহেদী হাসান আজাদী",cover:"🎙️",audio:"",ytId:"gSpbAv6B3RM",kind:"waz"},
-  {arabic:"সেরা ওয়াজ",bn:"টাকা-পয়সা নিয়ে হতাশদের জন্য",info:"মুফতী আব্দুল মান্নান উসমানী",qari:"মুফতী আব্দুল মান্নান উসমানী",cover:"🎙️",audio:"",ytId:"aYyjwksUxV4",kind:"waz"},
-  {arabic:"সেরা ওয়াজ",bn:"অতিরিক্ত টেনশন নিয়ে যুবকদের জন্য",info:"হাফিজুর রহমান সিদ্দিকী",qari:"হাফিজুর রহমান সিদ্দিকী",cover:"🎙️",audio:"",ytId:"Fh5AvksgEik",kind:"waz"}
+  {arabic:"এক নেকিতে জান্নাত",bn:"এই উম্মত এক নেকি দিয়ে জান্নাতে যাবে",info:"ইসলামিক ওয়াজ",qari:"মুফতী নজরুল ইসলাম কাসেমী",cover:"🎙️",audio:"",ytId:"0fCNMTfDVhw"},
+  {arabic:"দুনিয়া ধোঁকা",bn:"দুনিয়া ধোঁকা",info:"হৃদয়ছোঁয়া ইসলামিক ওয়াজ",qari:"আনিসুর রহমান আশরাফী",cover:"🎙️",audio:"",ytId:"Bc18z4KWJ7o"},
+  {arabic:"দুঃখের কথা",bn:"নিজের দুঃখের কথা কাউকে বলবেন না",info:"ইসলামিক ওয়াজ ২০২৫",qari:"শেখ জয়নুল আবেদীন",cover:"🎙️",audio:"",ytId:"4z10HJnKIm0"},
+  {arabic:"যুবকদের জন্য বয়ান",bn:"যুবক, নিরবে একা একা বয়ানটি শুনুন",info:"জীবন বদলে দেওয়ার বয়ান",qari:"ইসলামিক বয়ান",cover:"🎙️",audio:"",ytId:"62ZwFsvVAiM"},
+  {arabic:"কেন আমাকে ভুলে গেলে",bn:"মালিক জিজ্ঞেস করবেন—কেন আমাকে ভুলে গেলে",info:"ইসলামিক ওয়াজ",qari:"আনিসুর রহমান আশরাফী",cover:"🎙️",audio:"",ytId:"DsobORSG4Ac"},
+  {arabic:"কলিজা ঠান্ডা করা বয়ান",bn:"বর্তমান সময়ের ভাইরাল ওয়াজ",info:"হৃদয়ছোঁয়া ইসলামিক বয়ান",qari:"হাফেজ মাওলানা মেহেদী হাসান আজাদী",cover:"🎙️",audio:"",ytId:"gSpbAv6B3RM"},
+  {arabic:"হতাশ হবেন না",bn:"টাকা-পয়সা নিয়ে যারা হতাশ",info:"বাংলা ওয়াজ",qari:"মুফতী আব্দুল মান্নান উসমানী",cover:"🎙️",audio:"",ytId:"aYyjwksUxV4"},
+  {arabic:"অতিরিক্ত টেনশন নয়",bn:"যুবক, অতিরিক্ত টেনশন না করে ওয়াজটি শুনুন",info:"ইসলামিক ওয়াজ ২০২৫",qari:"হাফিজুর রহমান সিদ্দিকী",cover:"🎙️",audio:"",ytId:"Fh5AvksgEik"}
 ];
 const DUA_LIST=[
-  {arabic:"مُنَاجَاة",bn:"জীবনের শেষ মোনাজাত হতে পারে",info:"মুফতী আব্দুল বাতেন কাসেমী",qari:"মুফতী আব্দুল বাতেন কাসেমী",cover:"🤲",audio:"",ytId:"nMkNZ2BB_10",kind:"dua"}
+  {arabic:"জীবনের শেষ মুনাজাত",bn:"এই মুনাজাতটি শুনুন",info:"হৃদয়ছোঁয়া মুনাজাত",qari:"মুফতী আব্দুল বাতেন কাসেমী",cover:"🤲",audio:"",ytId:"nMkNZ2BB_10"},
+  {arabic:"ইতিহাসের শ্রেষ্ঠ মুনাজাত",bn:"রমজানের সেরা মুনাজাত",info:"কান্নাভেজা হৃদয়ছোঁয়া মুনাজাত",qari:"মিজানুর রহমান আজহারী",cover:"🤲",audio:"",ytId:"hkIyZb1TOu8"},
+  {arabic:"হৃদয় ছুঁয়ে যাওয়া মুনাজাত",bn:"এক অসাধারণ মুনাজাত",info:"নির্বাচিত মুনাজাত",qari:"মাওলানা এম. হাসিবুর রহমান",cover:"🤲",audio:"",ytId:"432embxUG9E"}
 ];
 
 let activePlaylist=RUQYAH_LIST,currentTrackIndex=0;
@@ -1381,7 +1377,16 @@ let advanceTimer=null;
 audioEl.addEventListener('ended',()=>{if(wtStarted){wtOnAudioEnded();return;}apPlay.textContent='▶';waveWrap.classList.remove('playing');clearTimeout(advanceTimer);const __next=(currentTrackIndex+1)%activePlaylist.length;advanceTimer=setTimeout(()=>playSurah(__next),1000);});
 audioEl.addEventListener('error',()=>{if(!navigator.onLine)document.getElementById('offlineBanner').classList.add('show');if(wtStarted){showToast('⚠️ অডিও চালু হয়নি — নেট চেক করে আবার চাপুন');wtReset();return;}setStatus('ত্রুটি','paused');});
 apRange.addEventListener('input',()=>{if(audioEl.duration)audioEl.currentTime=(apRange.value/100)*audioEl.duration;});
-apPlay.addEventListener('click',()=>{if(wtStarted){wtControl();return;}audioEl.paused?audioEl.play().catch(()=>setStatus('ট্যাপ','paused')):audioEl.pause();});
+apPlay.addEventListener('click',()=>{
+  if(wtStarted){wtControl();return;}
+  const cur=activePlaylist[currentTrackIndex];
+  if(cur&&cur.ytId&&!cur.audio){
+    if(ytWrap.classList.contains('open')){ytWrap.classList.remove('open');ytFrame.src='';apPlay.textContent='▶';setStatus('থামানো','paused');}
+    else{ytWrap.classList.add('open');ytFrame.src=`https://www.youtube.com/embed/${cur.ytId}?autoplay=1&rel=0&modestbranding=1`;apPlay.textContent='⏸';setStatus('চলছে','playing');}
+    return;
+  }
+  audioEl.paused?audioEl.play().catch(()=>setStatus('ট্যাপ','paused')):audioEl.pause();
+});
 document.getElementById('apPrev').addEventListener('click',()=>playSurah((currentTrackIndex-1+activePlaylist.length)%activePlaylist.length));
 document.getElementById('apNext').addEventListener('click',()=>playSurah((currentTrackIndex+1)%activePlaylist.length));
 document.getElementById('apRew').addEventListener('click',()=>{audioEl.currentTime=Math.max(0,audioEl.currentTime-10);});
@@ -1395,39 +1400,35 @@ function playSurah(idx,autoplay=true){
   if(wtStarted)wtReset();
   currentTrackIndex=idx;
   const s=activePlaylist[idx];
-  const isYouTube=!!s.ytId&&!s.audio;
-  const playerCard=document.querySelector('.audio-player');
   audioEl.pause();
-  playerCard.classList.toggle('youtube-track',isYouTube);
-  if(isYouTube){
-    audioEl.removeAttribute('src');audioEl.load();
-    ytWrap.classList.add('open');
-    ytFrame.src=`https://www.youtube.com/embed/${s.ytId}?autoplay=${autoplay?1:0}&playsinline=1&rel=0&modestbranding=1`;
-  }else{
-    ytWrap.classList.remove('open');ytFrame.src='';
-    audioEl.src=s.audio;audioEl.load();
-  }
-  apCurrent.textContent='00:00';apRange.value=0;apRange.style.background='linear-gradient(to right,var(--cyan) 0%,rgba(255,255,255,.1) 0%)';apDuration.textContent='লোড হচ্ছে…';
-  document.getElementById('ytToggleBtn').style.display=s.ytId&&!isYouTube?'':'none';
+  if(s.audio){audioEl.src=s.audio;audioEl.load();}
+  else{audioEl.removeAttribute('src');}
+  apCurrent.textContent='00:00';apRange.value=0;apRange.style.background='linear-gradient(to right,var(--cyan) 0%,rgba(255,255,255,.1) 0%)';apDuration.textContent=s.audio?'লোড হচ্ছে…':'YouTube';
+  document.getElementById('ytToggleBtn').style.display=s.ytId?'':'none';
   apTitle.textContent=s.bn;apSub.textContent=s.qari;apCover.textContent=s.cover;
   document.getElementById('npArabic').textContent=s.arabic;
   document.getElementById('npBn').textContent=s.bn;
-  document.getElementById('npInfo').textContent=(s.kind?'বক্তা: ':'ক্বারী: ')+s.qari;
+  document.getElementById('npInfo').textContent='ক্বারী: '+s.qari;
   const __activeListId=activePlaylist===RUQYAH_LIST?'surahListRuqyah':activePlaylist===BAQARAH_LIST?'surahListBaqarah':'surahListDua';
   ['surahListRuqyah','surahListBaqarah','surahListDua'].forEach((cid)=>{
     const listEl=document.getElementById(cid);if(!listEl)return;
     const isActive=cid===__activeListId;
     Array.from(listEl.children).forEach((el,i)=>{
       el.classList.toggle('active',isActive&&i===idx);
-      const b=el.querySelector('.si-play');if(b)b.textContent=(isActive&&i===idx&&autoplay)?'⏸':'▶';
+      const b=el.querySelector('.si-play');if(b)b.textContent=(isActive&&i===idx)?'⏸':'▶';
     });
   });
-  if(isYouTube){
+  if(s.ytId&&!s.audio){
+    ytWrap.classList.add('open');
+    ytFrame.src=`https://www.youtube.com/embed/${s.ytId}?${autoplay?'autoplay=1&':''}rel=0&modestbranding=1`;
+    document.getElementById('ytToggleBtn').textContent='✕ YouTube বন্ধ';
+    apPlay.textContent=autoplay?'⏸':'▶';
     setStatus(autoplay?'চলছে':'প্রস্তুত',autoplay?'playing':'paused');
-    apDuration.textContent='YouTube';apPlay.textContent=autoplay?'⏸':'▶';
-    waveWrap.classList.toggle('playing',autoplay);
-  }else if(autoplay){audioEl.play().then(()=>apPlay.textContent='⏸').catch(()=>setStatus('ট্যাপ করুন','paused'));}
-  else{apPlay.textContent='▶';}
+  }else{
+    if(ytWrap.classList.contains('open')){if(s.ytId)ytFrame.src=`https://www.youtube.com/embed/${s.ytId}?autoplay=1&rel=0`;else{ytWrap.classList.remove('open');ytFrame.src='';document.getElementById('ytToggleBtn').textContent='▶ YouTube ব্যাকআপ';}}
+    if(autoplay){audioEl.play().then(()=>apPlay.textContent='⏸').catch(()=>setStatus('ট্যাপ করুন','paused'));}
+    else{apPlay.textContent='▶';}
+  }
   prefetchAudio(activePlaylist[(idx+1)%activePlaylist.length].audio);
 }
 
